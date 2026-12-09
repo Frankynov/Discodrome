@@ -25,9 +25,8 @@ Built with SwiftUI and AppKit, no dependencies, and no Xcode required to build i
 Download `Discodrome-…-universal.zip` from the [latest release](https://github.com/Frankynov/Discodrome/releases/latest)
 — one app for both Apple silicon and Intel Macs — unzip it, and move **Discodrome** to Applications.
 
-The app is ad-hoc signed, not notarized by Apple, so macOS blocks it the first time you open it.
-After that first attempt, go to System Settings ▸ Privacy & Security, click **Open Anyway** next to
-the message about Discodrome, and confirm. From then on it opens normally.
+The app is signed with a Developer ID and notarized by Apple. The first time you open it, macOS asks
+you to confirm that it was downloaded from the Internet — click **Open**.
 
 ## Build and run
 
@@ -41,9 +40,9 @@ open build/Discodrome.app
 On first launch, open **Discodrome ▸ Settings… ▸ Server** (⌘,) and enter your server's address,
 username and password. The library loads, and is cached so it appears instantly afterwards.
 
-The app is ad-hoc signed. The first time it touches the DISC's card, macOS asks whether it may
-access files on a removable volume; because every rebuild changes the ad-hoc signature, macOS may
-ask again after you rebuild.
+The first time it touches the DISC's card, macOS asks whether it may access files on a removable
+volume. A build you make yourself is ad-hoc signed unless you have a Developer ID certificate in your
+keychain, and every ad-hoc rebuild changes the signature, so macOS may ask again after you rebuild.
 
 ## What it does
 

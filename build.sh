@@ -12,7 +12,7 @@ MODE=${1:-release}
 APP="build/Discodrome.app"
 
 # The single source of truth for the app's version.
-APP_VERSION="1.0.2"
+APP_VERSION="1.0.3"
 DEPLOYMENT=15.0
 
 rm -rf "$APP"
@@ -111,7 +111,14 @@ if [ -f Resources/AppIcon.icns ]; then
   cp Resources/AppIcon.icns "$APP/Contents/Resources/AppIcon.icns"
 fi
 
-codesign --force --deep --sign - "$APP" 2>/dev/null || echo "  (ad-hoc signing skipped)"
+# Developer ID + hardened runtime when the certificate is in the keychain (then notarize with
+# ../DeveloperID/notarize.sh); ad hoc otherwise.
+SIGN_ID=$(security find-identity -v -p codesigning 2>/dev/null | awk '/Developer ID Application/ {print $2; exit}')
+if [ -n "$SIGN_ID" ]; then
+  codesign --force --options runtime --timestamp --sign "$SIGN_ID" "$APP"
+else
+  codesign --force --sign - "$APP" 2>/dev/null || echo "  (ad-hoc signing skipped)"
+fi
 touch "$APP"
 
 echo "▸ Done: $APP"
