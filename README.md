@@ -25,7 +25,7 @@ Built with SwiftUI and AppKit, no dependencies, and no Xcode required to build i
 Download `Discodrome-…-universal.zip` from the [latest release](https://github.com/Frankynov/Discodrome/releases/latest)
 — one app for both Apple silicon and Intel Macs — unzip it, and move **Discodrome** to Applications.
 
-The app is signed with a Developer ID and notarized by Apple. The first time you open it, macOS asks
+The first time you open it, macOS asks
 you to confirm that it was downloaded from the Internet — click **Open**.
 
 ## Build and run
